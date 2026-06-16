@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quality · Inteligência de Mercado — Proposta de Sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0a1020; --panel:#101a30; --panel2:#0d1526;
+    --ink:#eef2fb; --muted:#9aa7c4; --faint:#62708f;
+    --gold:#e0b25a; --gold2:#f5d79a; --blue:#5b9bff; --blue2:#2f6df6;
+    --green:#34d399; --amber:#fbbf24; --proj:#60a5fa;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.05);
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    font-weight:400; line-height:1.6; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:'Fraunces',Georgia,serif}
+  ::selection{background:var(--gold);color:#1a1205}
+
+  /* progress + nav */
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:100;transition:width .1s linear}
+  .dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+  .dots a{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);transition:.3s;display:block}
+  .dots a:hover{background:var(--muted)}
+  .dots a.on{background:var(--gold);box-shadow:0 0 0 4px rgba(224,178,90,.16)}
+  @media(max-width:880px){.dots{display:none}}
+
+  section{padding:108px 28px;position:relative}
+  .wrap{max-width:var(--maxw);margin:0 auto}
+  .eyebrow{font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:30px;height:1px;background:var(--gold);opacity:.6;display:inline-block}
+  h1{font-size:clamp(38px,6.4vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4.3vw,46px);line-height:1.1;font-weight:500;letter-spacing:-.015em;margin-bottom:22px}
+  h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  p.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:760px;line-height:1.62}
+  .accent{color:var(--gold)}.b{color:var(--blue)}
+  strong{color:var(--ink);font-weight:600}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+  /* failsafe: conteúdo nunca fica invisível (impressão/PDF, JS desligado, reduced-motion) */
+  @media print{.reveal{opacity:1!important;transform:none!important;transition:none!important}.dots,.progress{display:none!important}section{padding:60px 28px;page-break-inside:avoid}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1!important;transform:none!important;transition:none}}
+  .no-js .reveal{opacity:1;transform:none}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    background:
+      radial-gradient(900px 600px at 78% 12%,rgba(91,155,255,.14),transparent 60%),
+      radial-gradient(800px 700px at 12% 92%,rgba(224,178,90,.12),transparent 60%),
+      var(--bg);
+    border-bottom:1px solid var(--line)}
+  #hero .wrap{max-width:1140px}
+  .hero-foot{margin-top:54px;display:flex;flex-wrap:wrap;gap:30px;align-items:center;color:var(--faint);font-size:13px;letter-spacing:.04em}
+  .hero-foot b{color:var(--muted);font-weight:500}
+  .kbadge{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:100px;padding:8px 16px;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.02)}
+  .kbadge .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.grid2,.grid3,.grid4{grid-template-columns:1fr;gap:26px}}
+
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:30px}
+  .card .n{font-family:'Fraunces',serif;font-size:30px;color:var(--gold);font-weight:500}
+  .card h3{margin:14px 0 9px}
+  .card p{color:var(--muted);font-size:15px}
+
+  .alt{background:linear-gradient(180deg,#080d1b,#0a1122)}
+  .pain{border-left:2px solid var(--gold);padding-left:22px;margin-bottom:26px}
+  .pain h3{margin-bottom:6px}.pain p{color:var(--muted);font-size:15.5px}
+
+  /* flow diagram */
+  .flowsvg{width:100%;height:auto;margin-top:18px}
+  figcaption{color:var(--faint);font-size:12.5px;margin-top:14px;letter-spacing:.03em;text-align:center}
+
+  /* confidence seals */
+  .seal{border-radius:16px;padding:24px;border:1px solid var(--line);background:var(--panel2)}
+  .seal .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:8px}
+  .t-of{color:var(--green);background:rgba(52,211,153,.1)}
+  .t-es{color:var(--amber);background:rgba(251,191,36,.1)}
+  .t-pr{color:var(--proj);background:rgba(96,165,250,.1)}
+  .seal p{color:var(--muted);font-size:14.5px;margin-top:14px}
+  .seal .src{color:var(--faint);font-size:12.5px;margin-top:10px}
+
+  /* gauge */
+  .deliverbox{display:grid;grid-template-columns:300px 1fr;gap:46px;align-items:center}
+  @media(max-width:760px){.deliverbox{grid-template-columns:1fr}}
+  .verdict{border:1px solid var(--line);border-radius:16px;background:var(--panel2);padding:26px}
+  .verdict .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line2);font-size:15px}
+  .verdict .row:last-child{border:0}.verdict .row span:first-child{color:var(--muted)}
+  .verdict .row span:last-child{color:var(--ink);font-weight:600;text-align:right}
+  .chip-fav{color:var(--green);font-weight:700}
+
+  /* roadmap */
+  .road{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  @media(max-width:860px){.road{grid-template-columns:1fr}}
+  .phase{padding:28px 24px;border-right:1px solid var(--line);position:relative;background:var(--panel2)}
+  .phase:last-child{border-right:0}
+  @media(max-width:860px){.phase{border-right:0;border-bottom:1px solid var(--line)}}
+  .phase .ph{font-size:12px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;font-weight:700}
+  .phase .vb{font-family:'Fraunces',serif;font-size:25px;margin:8px 0 4px;font-weight:600}
+  .phase.active{background:linear-gradient(180deg,rgba(224,178,90,.1),rgba(224,178,90,.02))}
+  .phase.active .vb{color:var(--gold)}
+  .phase .now{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#1a1205;background:var(--gold);padding:3px 9px;border-radius:6px;margin-top:6px}
+  .phase ul{list-style:none;margin-top:14px}
+  .phase li{color:var(--muted);font-size:13.5px;padding:5px 0 5px 16px;position:relative}
+  .phase li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);position:absolute;left:0;top:11px}
+
+  /* before/after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:14px}
+  @media(max-width:760px){.ba{grid-template-columns:1fr}}
+  .ba>div{padding:30px}
+  .ba .hoje{background:var(--panel2);border-right:1px solid var(--line)}
+  .ba .dep{background:linear-gradient(180deg,rgba(91,155,255,.08),rgba(224,178,90,.03))}
+  .ba h4{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+  .ba .hoje h4{color:var(--faint)}.ba .dep h4{color:var(--gold)}
+  .ba ul{list-style:none}
+  .ba li{padding:11px 0 11px 26px;position:relative;font-size:15px;border-bottom:1px solid var(--line2);color:var(--muted)}
+  .ba li:last-child{border:0}
+  .ba .hoje li::before{content:"✕";position:absolute;left:0;color:#e2675f;font-size:13px;top:12px}
+  .ba .dep li::before{content:"✓";position:absolute;left:0;color:var(--green);font-size:13px;top:12px}
+  .ba .dep li{color:var(--ink)}
+
+  .modlist{margin-top:14px}
+  .modlist li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line2);color:var(--muted);font-size:15px;display:flex;gap:12px}
+  .modlist li:last-child{border:0}
+  .modlist li b{color:var(--ink);min-width:140px;display:inline-block}
+
+  .steps{counter-reset:s;margin-top:18px}
+  .steps li{list-style:none;padding:18px 0 18px 58px;position:relative;border-bottom:1px solid var(--line2)}
+  .steps li:last-child{border:0}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:16px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:17px}
+  .steps li b{color:var(--ink)}.steps li p{color:var(--muted);font-size:14.5px;margin-top:3px}
+
+  .note{font-size:12.5px;color:var(--faint);border-top:1px solid var(--line);margin-top:30px;padding-top:18px;line-height:1.7}
+  footer{padding:70px 28px 80px;border-top:1px solid var(--line);background:var(--bg2)}
+  .ftitle{font-family:'Fraunces',serif;font-size:clamp(26px,4vw,40px);font-weight:500;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<nav class="dots" id="dots"></nav>
+
+<!-- 1 · HERO -->
+<section id="hero" data-name="Capa">
+  <div class="wrap">
+    <div class="eyebrow reveal">Grupo Quality · Inteligência de Mercado</div>
+    <h1 class="serif reveal d1">A decisão de lançar deixa<br>de ser <span class="accent">aposta</span>.</h1>
+    <p class="lead reveal d2" style="margin-top:30px">
+      Uma plataforma que pesquisa o mercado por você e responde, com dados,
+      a pergunta que vale milhões: <strong>o que lançar, onde, por quanto — e
+      quanto aquele mercado consegue absorver.</strong> Tudo em um relatório pronto.
+    </p>
+    <div class="hero-foot reveal d3">
+      <span class="kbadge"><span class="dot"></span> Proposta de sistema</span>
+      <span><b>Preparado para</b> · Grupo Quality / BRX</span>
+      <span><b>Foco da Fase 1</b> · Pesquisa de Mercado Imobiliário</span>
+      <span><b>Junho de 2026</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · O MOMENTO -->
+<section id="momento" data-name="O momento" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">O momento da Quality</div>
+    <h2 class="reveal d1">Vocês já anunciaram o destino.<br>Falta o <span class="accent">motor</span>.</h2>
+    <div class="grid2" style="margin-top:36px">
+      <div class="reveal d2">
+        <p class="lead">
+          O Grupo Quality já se reposiciona como <strong>inteligência imobiliária</strong>:
+          a vitrine das três frentes — Inteligência, Comercial e Crédito — está no ar.
+          Mas a frente de inteligência ainda é <strong>promessa</strong>, não produto:
+          é apresentada como consultoria manual, sem uma ferramenta que entregue um
+          estudo de mercado sozinha.
+        </p>
+        <p class="lead" style="margin-top:20px">
+          Este projeto constrói <span class="b">exatamente esse motor</span>. E ele nasce
+          com dois usos: a <strong>ferramenta interna</strong> que decide cada novo
+          lançamento da Quality — e um <strong>produto vendável</strong> a outros
+          loteadores, incorporadores e investidores.
+        </p>
+      </div>
+      <div class="reveal d3">
+        <div class="card">
+          <h3 style="color:var(--gold)">A vertical de Inteligência hoje</h3>
+          <ul class="modlist">
+            <li><b>Anunciada</b> Análise de mercado, viabilidade e consultoria estratégica na vitrine do grupo</li>
+            <li><b>Entregue</b> Como serviço manual — sem produto/relatório automatizado por trás</li>
+            <li><b>Oportunidade</b> Ser a primeira do interior a entregar um estudo completo em formato pronto</li>
+          </ul>
+          <p class="src" style="color:var(--faint);font-size:12px;margin-top:16px">
+            Leitura a partir dos canais públicos da Quality (site institucional, site do grupo e Instagram).
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · O PROBLEMA -->
+<section id="problema" data-name="O problema">
+  <div class="wrap">
+    <div class="eyebrow reveal">O problema que isto resolve</div>
+    <h2 class="reveal d1">Lançar no escuro custa caro —<br>e o estudo manual custa <span class="accent">tempo</span>.</h2>
+    <div class="grid3" style="margin-top:42px">
+      <div class="pain reveal d2">
+        <h3>Praça ou produto errado</h3>
+        <p>Lançar a tipologia errada na cidade errada encalha o estoque e trava capital por anos. É o erro mais caro do setor.</p>
+      </div>
+      <div class="pain reveal d3">
+        <h3>Preço fora da renda local</h3>
+        <p>Ticket e parcela desalinhados com a renda da cidade derrubam a velocidade de venda — e a conta do empreendimento.</p>
+      </div>
+      <div class="pain reveal d4">
+        <h3>Decisão por feeling</h3>
+        <p>Sem um estudo rápido e barato, a escolha vira intuição. O estudo tradicional existe, mas é caro, lento e refeito a cada nova área.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · O QUE É -->
+<section id="produto" data-name="O que é" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">O que é a plataforma</div>
+    <h2 class="reveal d1">Três perguntas entram.<br>Um <span class="accent">veredito</span> sai.</h2>
+    <p class="lead reveal d2" style="margin-top:18px">
+      O empreendedor informa <strong>Estado</strong>, <strong>Cidade</strong> e a
+      <strong>tipologia</strong> do produto (loteamento aberto, fechado, industrial,
+      condomínio de casas, prédio MCMV, alto padrão…). A plataforma cruza dados oficiais
+      e de mercado e devolve dois relatórios: um <strong>resumido</strong> (2–4 páginas)
+      e um <strong>analítico</strong> (15–30 páginas) com o parecer final.
+    </p>
+
+    <figure class="reveal d3" style="margin-top:30px">
+      <svg class="flowsvg" viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxo: entrada, coleta, análise, parecer">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#e0b25a"/><stop offset="1" stop-color="#5b9bff"/></linearGradient>
+          <marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="none" stroke="#5b9bff" stroke-width="1.4"/></marker>
+        </defs>
+        <line x1="208" y1="100" x2="262" y2="100" stroke="#5b9bff" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="468" y1="100" x2="522" y2="100" stroke="#5b9bff" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="728" y1="100" x2="782" y2="100" stroke="#5b9bff" stroke-width="1.4" marker-end="url(#arr)"/>
+        <g>
+          <rect x="20" y="55" width="190" height="90" rx="14" fill="#101a30" stroke="url(#g1)" stroke-width="1.3"/>
+          <text x="115" y="92" text-anchor="middle" fill="#e0b25a" font-family="Fraunces,serif" font-size="17">1 · Entrada</text>
+          <text x="115" y="116" text-anchor="middle" fill="#9aa7c4" font-family="Inter" font-size="12">Estado · Cidade · Tipologia</text>
+        </g>
+        <g>
+          <rect x="280" y="55" width="190" height="90" rx="14" fill="#101a30" stroke="#243150" stroke-width="1.3"/>
+          <text x="375" y="92" text-anchor="middle" fill="#eef2fb" font-family="Fraunces,serif" font-size="17">2 · Coleta</text>
+          <text x="375" y="116" text-anchor="middle" fill="#9aa7c4" font-family="Inter" font-size="12">Dados oficiais + mercado</text>
+        </g>
+        <g>
+          <rect x="540" y="55" width="190" height="90" rx="14" fill="#101a30" stroke="#243150" stroke-width="1.3"/>
+          <text x="635" y="92" text-anchor="middle" fill="#eef2fb" font-family="Fraunces,serif" font-size="17">3 · Análise</text>
+          <text x="635" y="116" text-anchor="middle" fill="#9aa7c4" font-family="Inter" font-size="12">Demografia · Oferta · Demanda</text>
+        </g>
+        <g>
+          <rect x="800" y="55" width="190" height="90" rx="14" fill="#101a30" stroke="url(#g1)" stroke-width="1.3"/>
+          <text x="895" y="92" text-anchor="middle" fill="#e0b25a" font-family="Fraunces,serif" font-size="17">4 · Parecer</text>
+          <text x="895" y="116" text-anchor="middle" fill="#9aa7c4" font-family="Inter" font-size="12">Score + relatório pronto</text>
+        </g>
+      </svg>
+      <figcaption>A jornada do usuário, ponta a ponta — da pergunta ao parecer de investimento.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 5 · OS 4 MÓDULOS -->
+<section id="modulos" data-name="Os 4 módulos">
+  <div class="wrap">
+    <div class="eyebrow reveal">O que a análise enxerga</div>
+    <h2 class="reveal d1">Quatro leituras que se <span class="accent">cruzam</span>.</h2>
+    <div class="grid4" style="margin-top:38px">
+      <div class="card reveal d1">
+        <div class="n">01</div><h3>Demografia & Economia</h3>
+        <p>População em 30 anos, PIB e PIB per capita, atividades dominantes e um <strong>termômetro econômico</strong> que diz se a cidade está fria ou aquecida.</p>
+      </div>
+      <div class="card reveal d2">
+        <div class="n">02</div><h3>Oferta</h3>
+        <p>Empreendimentos aprovados, lançamentos recentes, estoque de concorrentes, preço por m² e velocidade de venda. <strong>Falta ou sobra de oferta?</strong></p>
+      </div>
+      <div class="card reveal d3">
+        <div class="n">03</div><h3>Demanda</h3>
+        <p>Crescimento populacional, formação de novos domicílios, déficit habitacional e renda. <strong>Quantas moradias a cidade precisa absorver.</strong></p>
+      </div>
+      <div class="card reveal d4">
+        <div class="n">04</div><h3>Parecer</h3>
+        <p>Índice de atratividade <strong>0–100</strong>, compatibilidade do produto, absorção estimada, faixa ideal de preço/metragem/parcela, riscos e oportunidades.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · O ENTREGÁVEL -->
+<section id="entregavel" data-name="O entregável" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">O entregável</div>
+    <h2 class="reveal d1">A resposta que o cliente <span class="accent">compra</span>.</h2>
+    <div class="deliverbox reveal d2" style="margin-top:34px">
+      <div>
+        <svg viewBox="0 0 260 170" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Medidor de atratividade exemplo 79 de 100">
+          <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#e0b25a"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs>
+          <path d="M30 150 A100 100 0 0 1 230 150" fill="none" stroke="#1b2640" stroke-width="16" stroke-linecap="round"/>
+          <path d="M30 150 A100 100 0 0 1 207 95" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round"/>
+          <text x="130" y="120" text-anchor="middle" fill="#eef2fb" font-family="Fraunces,serif" font-size="46" font-weight="600">79</text>
+          <text x="130" y="143" text-anchor="middle" fill="#9aa7c4" font-family="Inter" font-size="12">de 100 · ATRATIVIDADE</text>
+          <text x="130" y="166" text-anchor="middle" fill="#34d399" font-family="Inter" font-size="13" font-weight="700">FAVORÁVEL</text>
+        </svg>
+        <p style="text-align:center;color:var(--faint);font-size:11.5px;margin-top:6px">Exemplo ilustrativo de saída do sistema.</p>
+      </div>
+      <div class="verdict">
+        <div class="row"><span>Tipologia analisada</span><span>Loteamento aberto</span></div>
+        <div class="row"><span>Absorção estimada</span><span>180–250 lotes/ano <em style="color:var(--amber);font-style:normal;font-size:12px">· estimativa</em></span></div>
+        <div class="row"><span>Faixa de metragem ideal</span><span>160 – 200 m²</span></div>
+        <div class="row"><span>Faixa de ticket</span><span>R$ 110k – R$ 145k</span></div>
+        <div class="row"><span>Faixa de parcela</span><span>R$ 790 – R$ 1.150</span></div>
+        <div class="row"><span>Recomendação</span><span class="chip-fav">IMPLANTAÇÃO FAVORÁVEL</span></div>
+      </div>
+    </div>
+    <p class="lead reveal d3" style="margin-top:30px">
+      Contexto real, para sair do exemplo: <strong>São Carlos/SP tem 254.857 habitantes</strong>
+      <em style="font-style:normal;color:var(--green);font-size:13px">· IBGE, Censo 2022</em> e
+      <strong>PIB municipal de R$ 14,1 bilhões</strong>
+      <em style="font-style:normal;color:var(--green);font-size:13px">· IBGE, 2021</em>.
+      São números como esses — oficiais e rastreáveis — que alimentam o parecer.
+    </p>
+  </div>
+</section>
+
+<!-- 7 · CONFIANÇA DOS DADOS -->
+<section id="confianca" data-name="Confiança dos dados">
+  <div class="wrap">
+    <div class="eyebrow reveal">O diferencial que protege a decisão</div>
+    <h2 class="reveal d1">O único estudo que mostra<br>de onde veio <span class="accent">cada número</span>.</h2>
+    <p class="lead reveal d2" style="margin-top:16px">
+      Um parecer que orienta milhões não pode misturar fato com chute. Por isso cada
+      indicador do relatório sai <strong>rotulado pela origem</strong> — e, onde a fonte
+      pública não cobre uma cidade, o relatório <strong>declara isso</strong> em vez de inventar.
+    </p>
+    <div class="grid3" style="margin-top:34px">
+      <div class="seal reveal d2">
+        <span class="tag t-of">● Dado oficial</span>
+        <p>Medido em fonte pública governamental. População, PIB, emprego e renda.</p>
+        <p class="src">IBGE · Ministério do Trabalho · Fundação João Pinheiro</p>
+      </div>
+      <div class="seal reveal d3">
+        <span class="tag t-es">● Estimativa</span>
+        <p>Calculado por modelo, com a base de cálculo explícita. Ex.: demanda habitacional da cidade.</p>
+        <p class="src">Sempre com a premissa e a margem declaradas</p>
+      </div>
+      <div class="seal reveal d4">
+        <span class="tag t-pr">● Projeção</span>
+        <p>Cenário futuro, com a hipótese visível. Ex.: absorção esperada de lotes por ano.</p>
+        <p class="src">Nunca apresentado como fato consumado</p>
+      </div>
+    </div>
+    <p class="note reveal">
+      Cobertura honesta por praça: o núcleo demográfico e econômico cobre todos os municípios do país;
+      camadas como aprovações de loteamento e preço granular têm profundidade que varia por região e
+      são declaradas no relatório com um selo de confiabilidade por seção. Transparência é o produto.
+    </p>
+  </div>
+</section>
+
+<!-- 8 · ROADMAP -->
+<section id="roadmap" data-name="Roadmap" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">O caminho completo</div>
+    <h2 class="reveal d1">Decidir → Vender → Controlar → <span class="accent">Pensar</span>.</h2>
+    <p class="lead reveal d2" style="margin-top:14px">
+      Construção por módulos, em ondas. Começa pela inteligência de mercado — a peça que
+      a Quality elegeu como prioridade — e cresce até o ecossistema completo.
+    </p>
+    <div class="road reveal d2">
+      <div class="phase active">
+        <div class="ph">Fase 1</div>
+        <div class="vb">Decidir</div>
+        <span class="now">COMEÇA AGORA</span>
+        <ul>
+          <li>Motor de pesquisa de mercado</li>
+          <li>Relatório resumido + analítico</li>
+          <li>Score, absorção e faixa ideal</li>
+          <li>Uso interno + produto vendável</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ph">Fase 2</div>
+        <div class="vb">Vender</div>
+        <ul>
+          <li>CRM comercial e captação</li>
+          <li>Funil, reservas e propostas</li>
+          <li>Comissões e ranking</li>
+          <li>App do cliente e do corretor</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ph">Fase 3</div>
+        <div class="vb">Controlar</div>
+        <ul>
+          <li>Obra, compras e fornecedores</li>
+          <li>Financeiro e recebíveis</li>
+          <li>Orçado × realizado</li>
+          <li>BI integrado de gestão</li>
+        </ul>
+      </div>
+      <div class="phase">
+        <div class="ph">Fase 4</div>
+        <div class="vb">Pensar</div>
+        <ul>
+          <li>Land bank e novas áreas</li>
+          <li>Monitor de concorrência</li>
+          <li>Inteligência preditiva</li>
+          <li>Consultor IA da Quality</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note reveal">
+      Observação estratégica: o material original da Quality posicionava a inteligência de
+      mercado como última etapa. A recomendação aqui — alinhada à própria prioridade declarada —
+      é <strong>invertê-la para a primeira</strong>: decidir certo antes de vender protege todo o resto da cadeia.
+    </p>
+  </div>
+</section>
+
+<!-- 9 · O QUE MUDA -->
+<section id="muda" data-name="O que muda">
+  <div class="wrap">
+    <div class="eyebrow reveal">O que muda na Quality</div>
+    <h2 class="reveal d1">De <span style="color:var(--faint)">intuição</span> para <span class="accent">evidência</span>.</h2>
+    <div class="ba reveal d2">
+      <div class="hoje">
+        <h4>Quality hoje</h4>
+        <ul>
+          <li>Decisão de lançamento por experiência e feeling</li>
+          <li>Estudo de mercado manual, caro e lento — quando há</li>
+          <li>Vertical de inteligência anunciada, mas sem produto rodando</li>
+          <li>Risco de estoque encalhado e preço desalinhado</li>
+          <li>Inteligência como serviço pontual, não como ativo</li>
+        </ul>
+      </div>
+      <div class="dep">
+        <h4>Quality com a plataforma</h4>
+        <ul>
+          <li>Cada lançamento decidido por dados oficiais e rastreáveis</li>
+          <li>Estudo completo em escala, a uma fração do custo e do tempo</li>
+          <li>Motor real por trás da vertical já anunciada</li>
+          <li>Porte, ticket e parcela calibrados à absorção da cidade</li>
+          <li>Novo produto vendável a loteadores e investidores — nova receita</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · MERCADO -->
+<section id="mercado" data-name="O mercado" class="alt">
+  <div class="wrap">
+    <div class="eyebrow reveal">Onde a Quality entra</div>
+    <h2 class="reveal d1">O mercado valida a tese —<br>e mostra o <span class="accent">espaço</span>.</h2>
+    <div class="grid2" style="margin-top:30px">
+      <div class="reveal d2">
+        <p class="lead">
+          Estudos de mercado imobiliário com absorção <strong>já existem e são vendidos</strong>
+          — por players nacionais voltados a grandes incorporadoras, em formato de consultoria,
+          caros e sob demanda. A tese está provada: empreendedor sério paga por essa resposta.
+        </p>
+        <p class="lead" style="margin-top:18px">
+          O espaço da Quality é claro: <strong class="b">velocidade, custo acessível,
+          autoatendimento em relatório pronto</strong> e foco no <strong>interior e em
+          loteamento</strong> — o terreno onde a Quality já é dona do jogo e os grandes são fracos.
+        </p>
+      </div>
+      <div class="reveal d3">
+        <div class="card">
+          <h3 style="color:var(--gold);margin-bottom:14px">A vantagem injusta da Quality</h3>
+          <ul class="modlist">
+            <li><b>Dogfooding</b> A Quality usa o próprio produto para lançar — credibilidade que consultoria de fora não tem</li>
+            <li><b>Praça</b> Conhecimento real do interior de SP/MG/BA, onde os grandes não chegam</li>
+            <li><b>Formato</b> Resposta pronta em PDF, não projeto longo de consultoria</li>
+            <li><b>Honestidade</b> Cada número rastreável — diferencial de confiança no setor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · PRÓXIMOS PASSOS -->
+<section id="passos" data-name="Próximos passos">
+  <div class="wrap">
+    <div class="eyebrow reveal">Como começamos</div>
+    <h2 class="reveal d1">Do alinhamento ao primeiro <span class="accent">parecer real</span>.</h2>
+    <ol class="steps reveal d2">
+      <li><b>Alinhamento do caso real</b><p>Definir a praça e o produto-piloto (ex.: o próximo lançamento da Quality) para ancorar tudo em dado verdadeiro.</p></li>
+      <li><b>Estudo-piloto</b><p>Rodar a pesquisa completa dessa praça e entregar os dois relatórios — resumido e analítico — como prova de valor.</p></li>
+      <li><b>Validação e calibragem</b><p>Ajustar pesos, fontes e formato do relatório com o time da Quality até o parecer ficar redondo.</p></li>
+      <li><b>Operação e produto</b><p>Disponibilizar a pesquisa por demanda — para uso interno e para venda a terceiros — e abrir a Fase 2 (Comercial).</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow">Quality · Inteligência de Mercado</div>
+    <div class="ftitle serif">Decidir certo antes de construir.<br>É isso que esta plataforma entrega.</div>
+    <p style="color:var(--faint);font-size:13px;margin-top:28px;max-width:620px;line-height:1.7">
+      Documento de proposta · Fase 1 — Pesquisa de Mercado Imobiliário · Junho de 2026.
+      Os exemplos numéricos de saída são ilustrativos; os dados de contexto citados (população e PIB
+      de São Carlos/SP) são oficiais do IBGE e estão identificados ao longo do material.
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  // progress bar
+  const prog=document.getElementById('prog');
+  addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';},{passive:true});
+  // reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // failsafe: nada permanece invisível (ex.: impressão/PDF ou IO que não dispara)
+  const showAll=()=>document.querySelectorAll('.reveal:not(.in)').forEach(e=>e.classList.add('in'));
+  setTimeout(showAll,2200);
+  addEventListener('beforeprint',showAll);
+  // nav dots
+  const secs=[...document.querySelectorAll('section')];
+  const dots=document.getElementById('dots');
+  secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.title=s.dataset.name||'';dots.appendChild(a)});
+  const links=[...dots.children];
+  const io2=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,j)=>l.classList.toggle('on',j===i))}}),{threshold:.5});
+  secs.forEach(s=>io2.observe(s));
+</script>
+</body>
+</html>
